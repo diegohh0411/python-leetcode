@@ -1,10 +1,10 @@
-# Created by Diego Hernández Herrera at 2026/11/02 10:01
+# Created by Diego Hernández Herrera at 2026/12/07 09:36
 # leetgo: 1.4.18
 # https://leetcode.com/problems/longest-substring-without-repeating-characters/
 
-from signal import default_int_handler
 from typing import *
 from leetgo_py import *
+
 from collections import defaultdict
 
 # @lc code=begin
@@ -12,26 +12,31 @@ from collections import defaultdict
 class Solution:
     def lengthOfLongestSubstring(self, s: str) -> int:
         answer: int = 0
-        indexes: defaultdict[str, int] = defaultdict(int)
-        i: int = -1
-        current_char: str = ""
-        window_len: int = 0
+        n = len(s)
+        i = -1
+        current_char = ''
+        current_window = 0
 
-        for j in range(len(s)):
+        last_time_i_saw_this_char = defaultdict(int)
+
+        for j in range(n):
             current_char = s[j]
 
-            if current_char in indexes and indexes[current_char] > i:
-                i = indexes[current_char]
+            if current_char in last_time_i_saw_this_char and last_time_i_saw_this_char[current_char] >= i:
+                i = last_time_i_saw_this_char[current_char] + 1
 
-            window_len = j - i
+            current_window = j - i
 
+            answer = max(answer, current_window)
 
-            answer = max(answer, window_len)
-
-            indexes[current_char] = j
-            j += 1
+            last_time_i_saw_this_char[current_char] = j
 
         return answer
+
+
+
+
+
 
 
 

@@ -10,7 +10,7 @@ default_provider = "openrouter"
 # api_key: run `rak login elevenlabs` to set
 
 [transcribe.providers.openrouter]
-model = "microsoft/mai-transcribe-2"
+model = "microsoft/mai-transcribe-2.5"
 # api_key: run `rak login openrouter` to set
 
 [transcribe.providers.chirp]
@@ -49,7 +49,7 @@ model = "gemini-2.5-flash"
 model = "grok-4.6"
 
 [analyze.providers.openrouter]
-model = "xiaomi/mimo-v2.6-flash"
+model = "meta/muse-ember"
 
 [analyze.providers.codex]
 model = "gpt-6-astra"

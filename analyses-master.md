@@ -23,6 +23,14 @@ Problems are sorted into 5 boxes based on self-assessed performance:
 
 ---
 
+## 0003.longest-substring-without-repeating-characters | Box 1 | Last attempt: 2026-12-07
+
+**1. Overview/Strengths:** You solved this in Attempts 1-2 (all 1036 cases, ~186-196ms) by correctly identifying monotonic sliding window + a hashmap of last-seen indices, jumping the left pointer in O(1) instead of rescanning, and returning only the length. Debugging failures like `CCBBCC` helped you fix the stale-index bug—checking the last occurrence is inside the current window, not merely present in the map. However, Attempt 3 regressed: the pasted code mixes two conventions and is still wrong, returning `2` instead of `3` for `pwwkew`.
+
+**2-4. Struggles/Improvement Guide:** Your main weakness is off-by-one/invariant control (initializing `i=0` vs `-1`, `+1` or not, `answer+=`, incrementing `i` vs `j`), compounded by Python friction (`char`, `++`, unnecessary `defaultdict(int)` whose default `0` can mask bugs). Fix one invariant—e.g., `i` is the last duplicate index excluded from the window, so no `+1`: `i=-1; last={}; ans=0; for j,ch in enumerate(s): if ch in last and last[ch]>i: i=last[ch]; ans=max(ans,j-i); last[ch]=j; return ans`. This is optimal O(n) time, O(min(n, alphabet)) space; dry-run `pwwkew` on paper before coding to catch the `j-i` vs `j-i+1` mismatch.
+
+---
+
 ## 0054.spiral-matrix | Box 1 | Last attempt: 2026-11-05
 
 ## 1. Overview
@@ -91,18 +99,6 @@ def spiralOrder(self, matrix):
 **Areas to improve:** Two things stand out. First, you still don't own the *why* — in your notes you repeatedly deferred to your old analysis instead of explaining why `prefix_sum - k` is the right lookup yourself. That reasoning should be internalized: if a subarray from index `i+1` to current ends with sum `k`, then `prefix_sum_current - prefix_sum_i = k`, so `prefix_sum_i = prefix_sum_current - k`. Second, you spent significant time on Python syntax (looping, dictionary access, `defaultdict`) rather than algorithmic thinking, which means Python isn't yet a fluent medium for you.
 
 **Improvement guide:** Since the solution is already optimal, focus on *ownership* rather than optimization. Next time, attempt this problem with no references — force yourself to (1) derive the `prefix_sum - k` identity aloud before writing code, and (2) write it in both C++ and Python to reduce syntax friction. If you can articulate the core invariant in one sentence — *"for every ending index, count how many prior prefix sums equal the current prefix minus k"* — you've internalized it.
-
----
-
-## 0003.longest-substring-without-repeating-characters | Box 2 | Last attempt: 2026-11-02
-
-**Overview:** You made a solid progression across two attempts. Your first attempt involved several bugs (using `answer += length` instead of `max`, off-by-one errors with the left pointer, and a flawed window-membership check requiring extensive print-debugging). Your second attempt was much cleaner—identical algorithm, but only needed one quick debug to catch a for-loop confusion, and it passed with better runtime (186ms, 81%) and memory (92%).
-
-**What you did well:** You correctly identified the sliding window + hashmap approach early in both attempts, and the final solution is algorithmically optimal. Your second attempt shows meaningful improvement—you went from struggling with multiple logic bugs to near-immediate correctness. Your debugging discipline (adding failing cases locally, methodical print statements) is solid, and your note about Python syntax lookup being acceptable in interviews is fair reasoning.
-
-**Areas to improve:** In your first attempt, several fundamental bugs went unnoticed until test failures: `answer += window_len` vs `answer = max(answer, window_len)`, the `i = indexes[c] + 1` off-by-one, and checking `j >= i` instead of `indexes[c] > i` for window membership. These suggest you should do a **dry run on paper before coding** rather than relying solely on test cases to catch logic errors. Also, your second attempt had a lingering confusion about Python's `for j in range(...)` loop managing `j` for you—internalize that Python's for-loops don't need manual iteration increments.
-
-**Improvement guide:** Your solution is already optimal (O(n) time, O(min(n,charset)) space), so no algorithmic changes needed. For future practice, focus on **pre-code verification**: trace your logic through one example step-by-step in your head or on paper before submitting. This would have caught most of your first-attempt bugs immediately and saved significant debugging time.
 
 ---
 
