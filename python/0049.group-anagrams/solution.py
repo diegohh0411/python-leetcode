@@ -1,8 +1,7 @@
-# Created by Diego Hernández Herrera at 2026/11/02 09:15
+# Created by Diego Hernández Herrera at 2026/12/07 10:11
 # leetgo: 1.4.18
 # https://leetcode.com/problems/group-anagrams/
 
-from tokenize import group
 from typing import *
 from leetgo_py import *
 from collections import defaultdict
@@ -11,21 +10,13 @@ from collections import defaultdict
 
 class Solution:
     def groupAnagrams(self, strs: list[str]) -> list[list[str]]:
-        answer: list[list[str]] = []
-        groupings: defaultdict[str, list[str]] = defaultdict(list)
-        key: str = ""
+        groups = defaultdict(list)
 
-        for item in strs:
-            key = "".join(sorted(item))
-            if key in groupings:
-                groupings[key].append(item)
-            else:
-                groupings[key] = [ item ]
+        for s in strs:
+            groups["".join(sorted(s))].append(s)
 
-        for key, values in groupings.items():
-            answer.append(values)
+        return list(groups.values())
 
-        return answer
 
 
 # @lc code=end

@@ -12,24 +12,17 @@ from collections import defaultdict
 class Solution:
     def lengthOfLongestSubstring(self, s: str) -> int:
         answer: int = 0
-        n = len(s)
         i = -1
-        current_char = ''
-        current_window = 0
 
-        last_time_i_saw_this_char = defaultdict(int)
+        last = {}
 
-        for j in range(n):
-            current_char = s[j]
+        for j, ch in enumerate(s):
+            if ch in last and last[ch] > i:
+                i = last[ch]
 
-            if current_char in last_time_i_saw_this_char and last_time_i_saw_this_char[current_char] >= i:
-                i = last_time_i_saw_this_char[current_char] + 1
+            answer = max(answer, j - i)
 
-            current_window = j - i
-
-            answer = max(answer, current_window)
-
-            last_time_i_saw_this_char[current_char] = j
+            last[ch] = j
 
         return answer
 
