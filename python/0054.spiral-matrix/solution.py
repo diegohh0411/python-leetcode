@@ -1,4 +1,4 @@
-# Created by Diego Hernández Herrera at 2026/11/02 09:15
+# Created by Diego Hernández Herrera at 2026/12/07 10:57
 # leetgo: 1.4.18
 # https://leetcode.com/problems/spiral-matrix/
 
@@ -9,31 +9,35 @@ from leetgo_py import *
 
 class Solution:
     def spiralOrder(self, matrix: list[list[int]]) -> list[int]:
-        m = len(matrix)
-        n = len(matrix[0])
+        m = len(matrix) # Rows
+        n = len(matrix[0]) # Columns
 
-        l = 0
-        r = n
-        t = 0
-        b = m
+        answer = list()
 
-        answer = []
+        left = 0
+        right = m
+        top = 0
+        bottom = n
 
-        while l < r or t < b:
-            for j in range(l, r):
-                answer.append(matrix[t][j])
-            t += 1
-            for i in range(t, b):
-                answer.append(matrix[i][r - 1])
-            r -= 1
-            for j in reversed(range(l, r)):
-                answer.append(matrix[b - 1][j])
-            b -= 1
-            for i in reversed(range(t, b)):
-                answer.append(matrix[i][l])
-            l += 1
+        while left < right and top < bottom:
+            for k in range(left, right):
+                answer.append(matrix[k][top])
+            top += 1
+
+            for k in range(top, bottom):
+                answer.append(matrix[right][k])
+            right -= 1
+
+            for k in range(right, left):
+                answer.append(matrix[k][bottom])
+            bottom -= 1
+
+            for k in range(bottom, top):
+                answer.append(matrix[left][k])
+            left += 1
 
         return answer
+
 
 
 # @lc code=end

@@ -28,9 +28,11 @@ problems:
     difficulty: Medium
     box_num: 1
     streak_perfect: 0
-    last_review: "2026-11-05"
+    last_review: "2026-12-07"
     attempts:
       - date: "2026-11-05"
+        rating: 1
+      - date: "2026-12-07"
         rating: 1
   "560":
     title: Subarray Sum Equals K
