@@ -10,20 +10,21 @@ from collections import defaultdict
 
 class Solution:
     def subarraySum(self, nums: List[int], k: int) -> int:
-        answer: int = 0
-        prefix_sum: int = 0
-        psfm: defaultdict[int, int] = defaultdict(int)
-        psfm[0] = 1;
+        answer = 0
+        prefix_sum = 0
+        psfm = defaultdict(int) # PSFM stands for Prefix Sum Frequency Map
+        psfm[0] = 1
 
         for n in nums:
             prefix_sum += n
 
             if prefix_sum - k in psfm:
-                answer += psfm[prefix_sum - k];
+                answer += psfm[prefix_sum - k]
 
-            psfm[prefix_sum] = psfm.get(prefix_sum, 0) + 1;
+            psfm[prefix_sum] += 1
 
         return answer
+
 
 
 

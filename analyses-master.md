@@ -23,7 +23,7 @@ Problems are sorted into 5 boxes based on self-assessed performance:
 
 ---
 
-## 0003.longest-substring-without-repeating-characters | Box 1 | Last attempt: 2026-12-07
+## 0003.longest-substring-without-repeating-characters — Longest Substring Without Repeating Characters | Box 1 | Last attempt: 2026-12-07
 
 **1. Overview/Strengths:** You solved this in Attempts 1-2 (all 1036 cases, ~186-196ms) by correctly identifying monotonic sliding window + a hashmap of last-seen indices, jumping the left pointer in O(1) instead of rescanning, and returning only the length. Debugging failures like `CCBBCC` helped you fix the stale-index bug—checking the last occurrence is inside the current window, not merely present in the map. However, Attempt 3 regressed: the pasted code mixes two conventions and is still wrong, returning `2` instead of `3` for `pwwkew`.
 
@@ -31,7 +31,17 @@ Problems are sorted into 5 boxes based on self-assessed performance:
 
 ---
 
-## 0054.spiral-matrix | Box 1 | Last attempt: 2026-11-05
+## 0049.group-anagrams — Group Anagrams | Box 1 | Last attempt: 2026-12-07
+
+**1. Overview & Strengths:** You solved it cleanly on both attempts, passing 130/130 tests in 11–12ms with ~21.8 MB (85–90th percentile). You immediately recalled the canonical approach from C++ — sorted string as a hashable key in a dictionary of lists — and your second attempt distilled it to the elegant one-liner `groups["".join(sorted(s))].append(s)` with `list(groups.values())`, showing good simplification.
+
+**3. Struggles / Areas to Improve:** Your weakness was purely Python fluency, not algorithm design — you had to Google `defaultdict(list)` syntax, `sorted`/`join`, `append` vs `push_back`, and converting dict values to a list, which caused an indentation/conversion bug in attempt 1 and a `set object has no attribute append` error in attempt 2 when you used a plain dict. Drill `defaultdict(list)`, `"".join(sorted(s))`, and `list(d.values())` until they're automatic, and proofread examples carefully (you misread "tea/tan" as numbers in attempt 2).
+
+**4. Improvement Guide:** Skipped — the solution is already optimal for interview purposes: O(n·k log k) time and O(n·k) space for n strings of length k, using a hash map keyed by the sorted string.
+
+---
+
+## 0054.spiral-matrix — Spiral Matrix | Box 1 | Last attempt: 2026-11-05
 
 ## 1. Overview
 
@@ -90,24 +100,8 @@ def spiralOrder(self, matrix):
 
 ---
 
-## 0560.subarray-sum-equals-k | Box 1 | Last attempt: 2026-11-02
+## 0560.subarray-sum-equals-k — Subarray Sum Equals K | Box 1 | Last attempt: 2026-11-02
 
-**Overview:** After 7 failed attempts (mostly in C++), you finally solved this in Python using the correct prefix sum + hash map approach. You referenced your previous AI analysis to correct known pitfalls (map storing frequencies not indices/answers, initializing `psfm[0] = 1`), which helped you pass efficiently — though you still relied heavily on web lookups for Python syntax rather than solving purely from understanding.
+You eventually solved it optimally on attempt 2: one pass with a prefix-sum frequency map (`defaultdict(int)`, `psfm[0]=1`, lookup `prefix_sum-k` before incrementing the current prefix), passing all 93 cases. You correctly rejected sliding window because negatives make the problem non-monotonic, persisted through debugging, and finally reasoned why `psfm[0]=1` is needed for a subarray starting at index 0.
 
-**What you did well:** You correctly identified the algorithmic structure (prefix sum frequency map) from prior attempts and memory. You addressed all the specific failure points flagged in your previous analysis — frequency counts instead of indices, unconditional map updates instead of `if`-gated, and correct `+1` increment. You also avoided the stale local variable bug you initially introduced. The final solution is clean, optimal (O(n) time/space), and passes all 93 test cases.
-
-**Areas to improve:** Two things stand out. First, you still don't own the *why* — in your notes you repeatedly deferred to your old analysis instead of explaining why `prefix_sum - k` is the right lookup yourself. That reasoning should be internalized: if a subarray from index `i+1` to current ends with sum `k`, then `prefix_sum_current - prefix_sum_i = k`, so `prefix_sum_i = prefix_sum_current - k`. Second, you spent significant time on Python syntax (looping, dictionary access, `defaultdict`) rather than algorithmic thinking, which means Python isn't yet a fluent medium for you.
-
-**Improvement guide:** Since the solution is already optimal, focus on *ownership* rather than optimization. Next time, attempt this problem with no references — force yourself to (1) derive the `prefix_sum - k` identity aloud before writing code, and (2) write it in both C++ and Python to reduce syntax friction. If you can articulate the core invariant in one sentence — *"for every ending index, count how many prior prefix sums equal the current prefix minus k"* — you've internalized it.
-
----
-
-## 0049.group-anagrams | Box 1 | Last attempt: 2026-11-02
-
-## Analysis of Your Group Anagrams Attempt
-
-**Overview:** You had a solid first-attempt Python solution for Group Anagrams. You correctly identified the core strategy — using sorted strings as dictionary keys to group anagrams — and passed all 130 test cases with strong performance (11ms, better than 85%). You noted this was a repeat problem you'd done before in C++, which gave you confidence in the approach.
-
-**What You Did Well:** Your intuition for the problem was immediate and correct. Using `defaultdict(list)` with sorted-string keys is the clean, idiomatic Python approach for this problem. You also self-corrected efficiently — catching the indentation error and the missing step of converting `groupings` into the `answer` list. Your performance metrics were excellent.
-
-**Struggles / Areas to Improve:** Your voice notes reveal some unfamiliarity with Python fundamentals: `defaultdict` syntax, how `sorted()` works on strings, string immutability vs. list `append`, and how to iterate over a dictionary's items. You had to Google several of these mid-problem. You also declared `key` outside the loop unnecessarily, and the explicit `if/else` membership check is redundant when using `defaultdict` — `groupings[key].append(item)` handles both cases automatically. Practicing Python's standard library and common idioms (dict iteration, defaultdict shortcuts) will speed up your workflow considerably.
+You still swapped in the core invariant while coding — writing `answer += psfm[prefix_sum]` and `psfm[prefix_sum]=answer`, forgetting the frequency `+1`, and confusing map values with indices/answer — which produced 0 vs expected 2 and 6 vs 4 on `[1,2,1,2,1], k=3`, plus time lost to Python syntax lookups. State the pseudocode first next time: update prefix, `answer += freq[prefix-k]`, then `freq[prefix]++`, because an earlier prefix equal to `prefix-k` means the intervening subarray sums to `k`. No improvement guide needed — the solution is already O(n) time / O(n) space.

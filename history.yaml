@@ -1,35 +1,47 @@
 problems:
-  '3':
+  "3":
+    title: Longest Substring Without Repeating Characters
+    difficulty: Medium
     box_num: 1
     streak_perfect: 0
-    last_review: '2026-12-07'
+    last_review: "2026-12-07"
     attempts:
-    - date: '2026-11-01'
-      rating: 4
-    - date: '2026-11-02'
-      rating: 5
-    - date: '2026-12-07'
-      rating: 1
-  '49':
+      - date: "2026-11-01"
+        rating: 4
+      - date: "2026-11-02"
+        rating: 5
+      - date: "2026-12-07"
+        rating: 1
+  "49":
+    title: Group Anagrams
+    difficulty: Medium
     box_num: 1
     streak_perfect: 0
-    last_review: '2026-11-02'
+    last_review: "2026-12-07"
     attempts:
-    - date: '2026-11-02'
-      rating: 3
-  '54':
+      - date: "2026-11-02"
+        rating: 3
+      - date: "2026-12-07"
+        rating: 1
+  "54":
+    title: Spiral Matrix
+    difficulty: Medium
     box_num: 1
     streak_perfect: 0
-    last_review: '2026-11-05'
+    last_review: "2026-11-05"
     attempts:
-    - date: '2026-11-05'
-      rating: 1
-  '560':
+      - date: "2026-11-05"
+        rating: 1
+  "560":
+    title: Subarray Sum Equals K
+    difficulty: Medium
     box_num: 1
     streak_perfect: 0
-    last_review: '2026-11-02'
+    last_review: "2026-12-07"
     attempts:
-    - date: '2026-11-01'
-      rating: 1
-    - date: '2026-11-02'
-      rating: 1
+      - date: "2026-11-01"
+        rating: 1
+      - date: "2026-11-02"
+        rating: 1
+      - date: "2026-12-07"
+        rating: 3
